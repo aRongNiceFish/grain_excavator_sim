@@ -1,0 +1,8 @@
+# Outer ROS trajectory loop driving the DTT valve and dual-chamber pressure model.
+upper_arm_controller:
+  ros__parameters:
+    gains:
+      swing_joint:  {p: 3.0}
+      boom_joint:   {p: 6.0}
+      arm_joint:    {p: 6.0}
+      bucket_joint: {p: 7.0}

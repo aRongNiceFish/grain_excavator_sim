@@ -1,0 +1,34 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    manual_controller:
+      type: velocity_controllers/JointGroupVelocityController
+    upper_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+manual_controller:
+  ros__parameters:
+    joints: [swing_joint, boom_joint, arm_joint, bucket_joint]
+
+upper_arm_controller:
+  ros__parameters:
+    joints: [swing_joint, boom_joint, arm_joint, bucket_joint]
+    command_interfaces: [velocity]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_nonzero_velocity_at_trajectory_end: false
+    gains:
+      swing_joint:  {p: 14.0, i: 0.0, d: 0.0, ff_velocity_scale: 1.0}
+      boom_joint:   {p: 14.0, i: 0.0, d: 0.0, ff_velocity_scale: 1.0}
+      arm_joint:    {p: 14.0, i: 0.0, d: 0.0, ff_velocity_scale: 1.0}
+      bucket_joint: {p: 14.0, i: 0.0, d: 0.0, ff_velocity_scale: 1.0}
+    constraints:
+      goal_time: 4.0
+      stopped_velocity_tolerance: 0.08
+      swing_joint:  {trajectory: 0.35, goal: 0.04}
+      boom_joint:   {trajectory: 0.35, goal: 0.04}
+      arm_joint:    {trajectory: 0.35, goal: 0.04}
+      bucket_joint: {trajectory: 0.45, goal: 0.04}

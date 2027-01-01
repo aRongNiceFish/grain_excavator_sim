@@ -1,0 +1,17 @@
+hydraulics.py (unmodified)
+Construction Site Simulation
+Copyright 2026 DigitalTwin Technology GmbH and the Construction Site Simulation contributors
+Apache-2.0, see ../../LICENSE
+https://github.com/dtt-github/construction-site-simulation/blob/201ea9fb41f25ef912b9790b6fda381473eab20d/phase2/hydraulics.py
+src/dtt_hydraulics.hpp is a C++ adaptation of the upstream hydraulic speed,
+flow-sharing and bounded-reference algorithms in the file above and
+phase2/excavator_server.py at the same revision. This project couples those
+algorithms to its own valve lag and chamber pressure integration in src/fluid.hpp,
+charges all metered flow to the pump, and applies pressure-derived torque to
+Gazebo ODE through the ROS velocity command interface. Copyright 2026 DigitalTwin Technology GmbH and contributors.
+https://github.com/dtt-github/construction-site-simulation/blob/201ea9fb41f25ef912b9790b6fda381473eab20d/phase2/excavator_server.py
+
+src/bucket.hpp and the volume scoring in src/excavation.hpp use the
+bucket_profile_fill_kernel and _plan_face approaches from the same DTT
+excavator_server.py revision. Local C++ implementations use the SDF bucket,
+Gazebo particle centres and LiDAR heights instead of Warp/MPM particles.

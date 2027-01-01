@@ -1,0 +1,22 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="excavator">
+  <xacro:macro name="axis" params="name">
+    <joint name="${name}_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="Excavator" type="system">
+    <hardware>
+      <plugin>grain_excavator_sim/ExcavatorSystem</plugin>
+      <param name="manual">$(arg manual)</param>
+      <param name="drive">$(arg drive)</param>
+      <param name="dtt_relief">$(arg dtt_relief)</param>
+      <param name="initial">$(arg initial)</param>
+    </hardware>
+    <xacro:axis name="swing"/>
+    <xacro:axis name="boom"/>
+    <xacro:axis name="arm"/>
+    <xacro:axis name="bucket"/>
+  </ros2_control>
+</robot>
