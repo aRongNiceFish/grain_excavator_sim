@@ -1,0 +1,47 @@
+# Bulk carrier cargo hold scene, measured in metres and kilograms.
+# Use ./demo.sh bulk.
+cycles: 8
+time_scale: 1.0
+dump_yaw_deg: 60
+layers: 2
+grain_mode: fine
+friction: 0.72
+ship_hold:
+  length: 24.0
+  width: 24.0
+  wall_height: 5.5
+  wall_thickness: 0.32
+  top_inset: 1.15
+  lidar_density: 0.40
+  lidar_range: 7.0
+  minimum_scan_coverage: 0.30
+# Continuous dry grain. Values for the prototype, not calibrated wheat data.
+continuum:
+  cells: 240
+  dump_height: 1.90  # bucket pin height above floor during tipping (m)
+  # Assumed dry-grain properties. Replace with measurements for the cargo.
+  density: 750.0     # bulk kg/m^3
+  solid: 1300.0      # kernel kg/m^3
+  diameter: 0.005    # equivalent diameter (m)
+  angle_of_repose_deg: 25.0  # specified target for the pile
+  bed_damping: 8.0   # 1/s, numerical fit to simulated pours, not measured
+  mu_fast: 0.78      # assumed high-rate friction limit
+  i0: 0.30           # assumed dimensionless inertial scale
+  # x, y, base radius, height cap (m). The pile sides follow mu_static.
+  tall_work_heap: [4.0, 0.0, 2.30, 0.69]  # optional full-bucket demonstration
+  heaps:
+    - [4.0, 0.0, 1.65, 0.40]
+    - [8.1, 0.0, 3.65, 1.60]
+path:
+  - [ready,    1.0, 5.56, 1.70,  -9, A]
+  - [lower,    2.0, 5.56, 0.70,  -9, A]
+  - [scoop,    2.6, 4.10, 0.695,  -9, A]
+  - [curl,     1.4, 4.00, 0.80,  47, A]
+  - [lift,     1.8, 4.25, 2.15,  47, A]
+  - [swing,    4.0, 4.25, 2.15,  47, B]
+  - [approach, 1.2, 4.82, 1.32,  47, B]
+  - [dump,     3.1, 4.82, 1.32, -97, B]
+  - [settle,   1.0, 4.82, 1.32, -97, B]
+  - [raise,    2.0, 4.25, 2.15,  -9, B]
+  - [return,   4.0, 4.25, 2.15,  -9, A]
+  - [reset,    2.0, 5.56, 1.70,  -9, A]

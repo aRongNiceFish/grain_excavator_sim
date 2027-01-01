@@ -1,0 +1,7 @@
+<library path="grain_system">
+  <class name="grain_excavator_sim/ExcavatorSystem"
+         type="grain::ExcavatorSystem"
+         base_class_type="gazebo_ros2_control::GazeboSystemInterface">
+    <description>Four velocity interfaces with ODE joint limits and simulated actuator dynamics.</description>
+  </class>
+</library>

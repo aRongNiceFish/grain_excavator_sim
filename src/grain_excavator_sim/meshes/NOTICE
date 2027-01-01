@@ -1,0 +1,17 @@
+ZX200 HD excavator meshes (all STL files here except grain.stl)
+Construction Site Simulation
+Copyright 2026 DigitalTwin Technology GmbH and the Construction Site Simulation contributors
+Licensed under Apache-2.0. See LICENSE in this directory.
+
+Source and version
+https://github.com/dtt-github/construction-site-simulation/blob/201ea9fb41f25ef912b9790b6fda381473eab20d/assets/machinery/zx200_hd.glb
+
+The following attribution and license are embedded in the source GLB
+20 t class hydraulic excavator, modelled procedurally in Blender (assets/blender/zx200_hd.py) by the construction-site-simulation project to the dimensions and pin geometry of PWRI's OPERA ZX200 model (https://github.com/pwri-opera/zx200_ros2, Apache-2.0). Apache-2.0.
+
+Changes for grain_excavator_sim
+Converted GLB to binary STL by link and color, removed textures, changed
+axis conventions, adapted proportions and pivot locations, normalized
+actuator spans. See tools/convert_zx200.py. The original pin coordinates
+and bucket outline are based on assets/blender/zx200_hd.py at the same revision.
+grain.stl is an independently generated cluster of proxy grain kernels.

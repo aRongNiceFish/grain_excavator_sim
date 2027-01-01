@@ -1,0 +1,210 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Plane: XY
+      Cell Size: 1
+      Plane Cell Count: 16
+      Alpha: 0.23
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: ZX200
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 1
+        History Policy: Keep Last
+      Visual Enabled: true
+      Collision Enabled: false
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Ground
+      Enabled: true
+      Topic:
+        Value: /autonomy/ground_points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 2
+      Alpha: 0.26
+      Color Transformer: FlatColor
+      Color: 125; 166; 188
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Front LiDAR 3D
+      Enabled: true
+      Topic:
+        Value: /autonomy/non_ground_points/front
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 5
+      Alpha: 1.0
+      Color Transformer: FlatColor
+      Color: 255; 148; 44
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Left LiDAR 3D
+      Enabled: true
+      Topic:
+        Value: /autonomy/non_ground_points/left
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 5
+      Alpha: 1.0
+      Color Transformer: FlatColor
+      Color: 61; 240; 143
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Rear LiDAR 3D
+      Enabled: true
+      Topic:
+        Value: /autonomy/non_ground_points/rear
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 5
+      Alpha: 1.0
+      Color Transformer: FlatColor
+      Color: 90; 161; 255
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Right LiDAR 3D
+      Enabled: true
+      Topic:
+        Value: /autonomy/non_ground_points/right
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 5
+      Alpha: 1.0
+      Color Transformer: FlatColor
+      Color: 255; 86; 159
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 3D voxels
+      Enabled: true
+      Topic:
+        Value: /autonomy/above_ground_voxels
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Boxes
+      Size (m): 0.1
+      Alpha: 0.2
+      Color Transformer: FlatColor
+      Color: 181; 212; 234
+      Position Transformer: XYZ
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Fused by height
+      Enabled: false
+      Topic:
+        Value: /autonomy/non_ground_points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 5
+      Alpha: 1.0
+      Color Transformer: AxisColor
+      Axis: Z
+      Position Transformer: XYZ
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: All filtered points
+      Enabled: false
+      Topic:
+        Value: /grain/site_points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 3
+      Alpha: 1.0
+      Color Transformer: AxisColor
+      Axis: Z
+      Position Transformer: XYZ
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Before self filter
+      Enabled: false
+      Topic:
+        Value: /autonomy/fused_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+        History Policy: Keep Last
+      Style: Points
+      Size (Pixels): 3
+      Alpha: 1.0
+      Color Transformer: FlatColor
+      Color: 255; 175; 50
+      Position Transformer: XYZ
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: All voxels
+      Enabled: false
+      Topic:
+        Value: /autonomy/occupied_voxels
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 1
+        History Policy: Keep Last
+      Style: Boxes
+      Size (m): 0.1
+      Alpha: 1.0
+      Color Transformer: AxisColor
+      Axis: Z
+      Position Transformer: XYZ
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 31; 38; 45
+    Fixed Frame: world
+    Frame Rate: 25
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 18
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 1.0
+      Pitch: 0.7
+      Yaw: 0.83
+      Target Frame: world
+Window Geometry:
+  Width: 1200
+  Height: 790

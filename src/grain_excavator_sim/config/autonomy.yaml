@@ -1,0 +1,21 @@
+autonomous_excavation:
+  ros__parameters:
+    max_retries: 3
+    stall_seconds: 0.30
+    max_depth: 0.32  # maximum tooth penetration below measured surface (m)
+    deep_scoop: false        # enabled by launch for continuum scenes only
+    scoop_full_fraction: 1.0 # full measured voxel capacity
+    scoop_relief_fraction: 1.0  # fraction of the powered DTT relief pressure
+    scoop_stop_seconds: 0.06 # same cylinder continuously near the limit
+    pm_esc: true             # active when deep_scoop is disabled
+    seek_initial_fraction: 0.90  # fraction of feasible depth on first cut
+    seek_lambda: 0.85        # forgetting factor per 100 ms RLS window
+    seek_kp: 0.00015         # proportional gain (m^2)
+    seek_gain: 0.0005        # integral gain per window (m^2)
+    seek_step_max: 0.002     # nominal depth change per window (m)
+    seek_dither: 0.010       # probing amplitude (m)
+    seek_dither_period: 1.0  # simulation seconds
+    max_replans: 2          # per free-space move, 0 stops on the first blocked path
+    planning_seconds: 1.0   # OMPL search budget in wall seconds
+    bucket_capacity_m3: 0.22  # effective solid volume (simulation estimate)
+    transfer_goal_m3: 0.0     # stop after reaching this volume in B, 0 uses cycle limit only
